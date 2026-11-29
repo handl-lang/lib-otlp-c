@@ -7,30 +7,18 @@
 --- otlp.record_metric -- record a numeric metric.
 --- otlp.flush -- export all buffered telemetry.
 --- otlp.shutdown -- end all spans, flush and release the exporter.
-cap "otlp.configure"
-cap "otlp.start_span"
-cap "otlp.end_span"
-cap "otlp.set_attribute"
-cap "otlp.add_event"
-cap "otlp.record_log"
-cap "otlp.record_metric"
-cap "otlp.flush"
-cap "otlp.shutdown"
-op "otlp.configure": Value ~> Value
-  guarantee: True
-op "otlp.start_span": String ~> String
-  guarantee: IsString(output)
-op "otlp.end_span": String ~> Value
-  guarantee: True
-op "otlp.set_attribute": String ~> Value
-  guarantee: True
-op "otlp.add_event": String ~> Value
-  guarantee: True
-op "otlp.record_log": String ~> Value
-  guarantee: True
-op "otlp.record_metric": String ~> Value
-  guarantee: True
-op "otlp.flush": ~> Value
-  guarantee: True
-op "otlp.shutdown": ~> Value
-  guarantee: True
+---
+--- P-015: the cap/op contract decls are now canonical body-less
+--- `export name: Sig` declarations — the contract-only form; the impl
+--- lives in the `otlp_c.*`/`otlp_std.*` Rust backends. `~> Value`
+--- nullary sigs became `Unit ~> Value` (the export sig grammar needs
+--- a domain); `handle` decls dropped (dead).
+export configure: Value ~> Value
+export start_span: String ~> String
+export end_span: String ~> Value
+export set_attribute: String ~> Value
+export add_event: String ~> Value
+export record_log: String ~> Value
+export record_metric: String ~> Value
+export flush: Unit ~> Value
+export shutdown: Unit ~> Value
